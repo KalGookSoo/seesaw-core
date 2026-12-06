@@ -30,6 +30,11 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public Optional<User> findByUsernameForUpdate(String username) {
+        return jpaUserRepository.findByUsernameForUpdate(username);
+    }
+
+    @Override
     public Collection<User> findAllByIdIn(Collection<String> ids) {
         return jpaUserRepository.findAllByIdIn(ids);
     }

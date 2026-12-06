@@ -37,6 +37,14 @@ public class User extends BaseEntity {
     @Comment("패스워드")
     private String password;
 
+    @Column(name = "backoffice_token_version", nullable = false)
+    @Comment("백오피스 토큰 버전")
+    private long backofficeTokenVersion = 0;
+
+    public void invalidateBackofficeTokens() {
+        backofficeTokenVersion = Math.incrementExact(backofficeTokenVersion);
+    }
+
     @Comment("이름")
     private String name;
 
