@@ -7,6 +7,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.time.LocalDateTime;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.lang.Nullable;
 
 @Repository
 @RequiredArgsConstructor
@@ -37,6 +41,11 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public Collection<User> findAllByIdIn(Collection<String> ids) {
         return jpaUserRepository.findAllByIdIn(ids);
+    }
+
+    @Override
+    public Page<User> findAccounts(String field, String keyword, @Nullable LocalDateTime from, @Nullable LocalDateTime until, Pageable pageable) {
+        return jpaUserRepository.findAccounts(field, keyword, from, until, pageable);
     }
 
 }

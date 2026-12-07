@@ -9,6 +9,10 @@ import jakarta.persistence.LockModeType;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.time.LocalDateTime;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.lang.Nullable;
 
 public interface JpaUserRepository extends Repository<User, String> {
 
@@ -23,5 +27,17 @@ public interface JpaUserRepository extends Repository<User, String> {
     Optional<User> findByUsernameForUpdate(@Param("username") String username);
 
     Collection<User> findAllByIdIn(Collection<String> ids);
+
+    @Query("""
+            select u from User u
+            where (:keyword = '' or
+              (:field in ('all', 'username') and lower(u.username) like lower(concat('%', :keyword, '%'))) or
+              (:field in ('all', 'name') and lower(u.name) like lower(concat('%', :keyword, '%'))) or
+              (:field in ('all', 'email') and lower(concat(coalesce(u.email.id, ''), '@', coalesce(u.email.domain, ''))) like lower(concat('%', :keyword, '%'))))
+              and (cast(:from as timestamp) is null or u.createdDate >= :from)
+              and (cast(:until as timestamp) is null or u.createdDate < :until)
+            """)
+    Page<User> findAccounts(@Param("field") String field, @Param("keyword") String keyword,
+                            @Nullable @Param("from") LocalDateTime from, @Nullable @Param("until") LocalDateTime until, Pageable pageable);
 
 }

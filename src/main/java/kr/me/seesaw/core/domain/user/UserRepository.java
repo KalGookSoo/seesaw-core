@@ -2,6 +2,10 @@ package kr.me.seesaw.core.domain.user;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.time.LocalDateTime;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.lang.Nullable;
 
 /**
  * 계정 저장소
@@ -17,5 +21,7 @@ public interface UserRepository {
     Optional<User> findByUsernameForUpdate(String username);
 
     Collection<User> findAllByIdIn(Collection<String> ids);
+
+    Page<User> findAccounts(String field, String keyword, @Nullable LocalDateTime from, @Nullable LocalDateTime until, Pageable pageable);
 
 }
