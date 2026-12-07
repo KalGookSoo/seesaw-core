@@ -22,6 +22,8 @@ public interface JpaUserRepository extends Repository<User, String> {
 
     Optional<User> findByUsername(String username);
 
+    Optional<User> findById(String id);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from User u where u.username = :username")
     Optional<User> findByUsernameForUpdate(@Param("username") String username);
