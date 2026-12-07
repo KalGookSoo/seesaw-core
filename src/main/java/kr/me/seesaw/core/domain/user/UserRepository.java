@@ -20,6 +20,8 @@ public interface UserRepository {
 
     Optional<User> findById(String id);
 
+    Optional<User> findByIdForUpdate(String id);
+
     Optional<User> findByUsernameForUpdate(String username);
 
     Collection<User> findAllByIdIn(Collection<String> ids);
