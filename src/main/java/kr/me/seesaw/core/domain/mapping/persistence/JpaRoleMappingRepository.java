@@ -11,6 +11,10 @@ public interface JpaRoleMappingRepository extends Repository<RoleMapping, String
 
     Collection<RoleMapping> findAllByUserIdAndSiteId(String userId, String siteId);
 
+    RoleMapping save(RoleMapping mapping);
+
+    void deleteByUserIdAndSiteIdAndRoleName(String userId, String siteId, String roleName);
+
     void deleteByUserIdAndSiteId(String userId, String siteId);
 
 }
