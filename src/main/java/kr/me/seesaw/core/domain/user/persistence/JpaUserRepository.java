@@ -35,6 +35,14 @@ public interface JpaUserRepository extends Repository<User, String> {
     Collection<User> findAllByIdIn(Collection<String> ids);
 
     @Query("""
+            select u from User u where exists (
+              select m.id from RoleMapping m where m.user = u and m.site.id = :siteId and m.role.name = 'ROLE_USER'
+            ) and (:keyword = '' or lower(coalesce(u.name, '')) like lower(concat('%', :keyword, '%'))
+              or lower(concat(coalesce(u.email.id, ''), '@', coalesce(u.email.domain, ''))) like lower(concat('%', :keyword, '%')))
+            """)
+    Page<User> findSiteMembers(@Param("siteId") String siteId, @Param("keyword") String keyword, Pageable pageable);
+
+    @Query("""
             select u from User u
             where (:keyword = '' or
               (:field in ('all', 'username') and lower(u.username) like lower(concat('%', :keyword, '%'))) or

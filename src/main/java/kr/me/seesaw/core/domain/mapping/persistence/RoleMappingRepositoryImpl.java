@@ -21,6 +21,10 @@ public class RoleMappingRepositoryImpl implements RoleMappingRepository {
         return jpaRoleMappingRepository.findAllByUserIdAndSiteId(userId, siteId);
     }
 
+    public Collection<RoleMapping> findAllBySiteIdAndUserIdIn(String siteId, Collection<String> userIds) {
+        return jpaRoleMappingRepository.findAllBySiteIdAndUserIdIn(siteId, userIds);
+    }
+
     public RoleMapping save(RoleMapping mapping) {
         return jpaRoleMappingRepository.save(mapping);
     }

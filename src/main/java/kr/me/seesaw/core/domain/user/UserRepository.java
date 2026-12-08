@@ -26,6 +26,8 @@ public interface UserRepository {
 
     Collection<User> findAllByIdIn(Collection<String> ids);
 
+    Page<User> findSiteMembers(String siteId, String keyword, Pageable pageable);
+
     Page<User> findAccounts(String field, String keyword, @Nullable LocalDateTime from, @Nullable LocalDateTime until, Pageable pageable);
 
 }

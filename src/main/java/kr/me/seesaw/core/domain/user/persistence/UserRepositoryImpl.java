@@ -54,6 +54,11 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public Page<User> findSiteMembers(String siteId, String keyword, Pageable pageable) {
+        return jpaUserRepository.findSiteMembers(siteId, keyword, pageable);
+    }
+
+    @Override
     public Page<User> findAccounts(String field, String keyword, @Nullable LocalDateTime from, @Nullable LocalDateTime until, Pageable pageable) {
         return jpaUserRepository.findAccounts(field, keyword, from, until, pageable);
     }

@@ -8,6 +8,8 @@ public interface RoleMappingRepository {
 
     Collection<RoleMapping> findAllByUserIdAndSiteId(String userId, String siteId);
 
+    Collection<RoleMapping> findAllBySiteIdAndUserIdIn(String siteId, Collection<String> userIds);
+
     RoleMapping save(RoleMapping mapping);
 
     void deleteByUserIdAndSiteIdAndRoleName(String userId, String siteId, String roleName);
