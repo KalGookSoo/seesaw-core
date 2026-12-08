@@ -35,6 +35,11 @@ public class SiteRepositoryImpl implements SiteRepository {
     }
 
     @Override
+    public Optional<Site> findByIdForUpdate(String id) {
+        return jpaSiteRepository.findByIdForUpdate(id);
+    }
+
+    @Override
     public Optional<Site> findByDomainName(String domainName) {
         return jpaSiteRepository.findByDomainName(domainName);
     }

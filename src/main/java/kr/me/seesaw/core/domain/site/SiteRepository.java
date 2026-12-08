@@ -13,6 +13,8 @@ public interface SiteRepository {
 
     Optional<Site> findById(String id);
 
+    Optional<Site> findByIdForUpdate(String id);
+
     Optional<Site> findByDomainName(String domainName);
 
     List<Site> findAllByIdIn(List<String> ids);
