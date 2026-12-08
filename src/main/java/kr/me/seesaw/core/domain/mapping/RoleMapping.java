@@ -19,7 +19,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "tb_role_mapping", indexes = {
         @Index(columnList = "user_id, site_id"),
-        @Index(columnList = "role_id")
+        @Index(columnList = "role_id"),
+        @Index(name = "uq_tb_role_mapping_user_site_role", columnList = "user_id, site_id, role_id", unique = true)
 })
 @Comment("역할 매핑")
 @DynamicInsert
