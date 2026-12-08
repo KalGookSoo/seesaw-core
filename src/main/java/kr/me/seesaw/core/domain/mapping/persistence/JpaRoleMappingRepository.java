@@ -8,6 +8,9 @@ import java.util.Collection;
 
 public interface JpaRoleMappingRepository extends Repository<RoleMapping, String> {
 
+    @EntityGraph(attributePaths = {"site", "role"})
+    Collection<RoleMapping> findAllByUserId(String userId);
+
     Collection<RoleMapping> findAllBySiteIdAndRoleNameIn(String siteId, Collection<String> roleNames);
 
     Collection<RoleMapping> findAllByUserIdAndSiteId(String userId, String siteId);
