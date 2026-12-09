@@ -14,4 +14,10 @@ public interface ArticleQueryRepository {
 
     Optional<Article> findFirstNext(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder);
 
+    List<Article> searchVisible(int offset, int limit, String sort, String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username);
+
+    long countVisible(String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username);
+
+    Optional<Article> findFirstNextVisible(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder, ArticleReadPolicy.Scope scope, String username);
+
 }

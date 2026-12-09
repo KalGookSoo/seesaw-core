@@ -8,6 +8,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import kr.me.seesaw.core.domain.article.Article;
 import kr.me.seesaw.core.domain.article.ArticleQueryRepository;
+import kr.me.seesaw.core.domain.article.ArticleReadPolicy;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.StringUtils;
@@ -25,11 +26,22 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
 
     @Override
     public List<Article> search(int offset, int limit, String sort, String categoryId, String keyField, String keyWord) {
+        return searchInternal(offset, limit, sort, categoryId, keyField, keyWord, null, null);
+    }
+
+    @Override
+    public List<Article> searchVisible(int offset, int limit, String sort, String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username) {
+        validateScope(categoryId, scope, username);
+        return searchInternal(offset, limit, sort, categoryId, keyField, keyWord, scope, username);
+    }
+
+    private List<Article> searchInternal(int offset, int limit, String sort, String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<Article> cq = cb.createQuery(Article.class);
         Root<Article> article = cq.from(Article.class);
 
         List<Predicate> predicates = getPredicates(cb, article, categoryId, keyField, keyWord);
+        addScopePredicate(cb, article, predicates, scope, username);
         cq.where(predicates.toArray(new Predicate[0]));
 
         if (StringUtils.hasText(sort)) {
@@ -51,11 +63,22 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
 
     @Override
     public long count(String categoryId, String keyField, String keyWord) {
+        return countInternal(categoryId, keyField, keyWord, null, null);
+    }
+
+    @Override
+    public long countVisible(String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username) {
+        validateScope(categoryId, scope, username);
+        return countInternal(categoryId, keyField, keyWord, scope, username);
+    }
+
+    private long countInternal(String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<Long> cq = cb.createQuery(Long.class);
         Root<Article> article = cq.from(Article.class);
 
         List<Predicate> predicates = getPredicates(cb, article, categoryId, keyField, keyWord);
+        addScopePredicate(cb, article, predicates, scope, username);
         cq.select(cb.count(article)).where(predicates.toArray(new Predicate[0]));
 
         return em.createQuery(cq).getSingleResult();
@@ -96,6 +119,16 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
 
     @Override
     public Optional<Article> findFirstNext(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder) {
+        return findFirstNextInternal(categoryId, keyField, keyWord, createdDate, sortOrder, null, null);
+    }
+
+    @Override
+    public Optional<Article> findFirstNextVisible(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder, ArticleReadPolicy.Scope scope, String username) {
+        validateScope(categoryId, scope, username);
+        return findFirstNextInternal(categoryId, keyField, keyWord, createdDate, sortOrder, scope, username);
+    }
+
+    private Optional<Article> findFirstNextInternal(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder, ArticleReadPolicy.Scope scope, String username) {
         if (createdDate == null) {
             throw new IllegalArgumentException("createdDate가 null입니다.");
         }
@@ -105,6 +138,7 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         Root<Article> article = cq.from(Article.class);
 
         List<Predicate> predicates = getPredicates(cb, article, categoryId, keyField, keyWord);
+        addScopePredicate(cb, article, predicates, scope, username);
         if ("DESC".equalsIgnoreCase(sortOrder)) {
             predicates.add(cb.lessThan(article.get("createdDate"), createdDate));
             cq.orderBy(cb.desc(article.get("createdDate")));
@@ -119,6 +153,17 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         query.setMaxResults(1);
 
         return query.getResultList().stream().findFirst();
+    }
+
+    private void validateScope(String categoryId, ArticleReadPolicy.Scope scope, String username) {
+        if (!StringUtils.hasText(categoryId) || scope == null || (scope == ArticleReadPolicy.Scope.OWN && !StringUtils.hasText(username))) {
+            throw new IllegalArgumentException("카테고리와 조회 범위가 필요합니다.");
+        }
+    }
+
+    private void addScopePredicate(CriteriaBuilder cb, Root<Article> article, List<Predicate> predicates, ArticleReadPolicy.Scope scope, String username) {
+        if (scope == ArticleReadPolicy.Scope.NONE) predicates.add(cb.disjunction());
+        else if (scope == ArticleReadPolicy.Scope.OWN) predicates.add(cb.equal(article.get("createdBy"), username));
     }
 
 }
