@@ -15,6 +15,8 @@ public interface CategoryRepository {
 
     Optional<Category> findById(String id);
 
+    Optional<Category> findByIdForUpdate(String id);
+
     void deleteById(String id);
 
     Collection<Category> findAllBySiteId(String siteId, Sort sort);

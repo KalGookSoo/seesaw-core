@@ -33,6 +33,11 @@ public class CategoryRepositoryImpl implements CategoryRepository {
     }
 
     @Override
+    public Optional<Category> findByIdForUpdate(String id) {
+        return jpaCategoryRepository.findByIdForUpdate(id);
+    }
+
+    @Override
     public void deleteById(String id) {
         jpaCategoryRepository.deleteById(id);
     }

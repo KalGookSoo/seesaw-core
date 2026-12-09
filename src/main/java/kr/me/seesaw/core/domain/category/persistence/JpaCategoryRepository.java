@@ -6,6 +6,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.data.repository.Repository;
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 
 import java.util.Collection;
 import java.util.List;
@@ -18,6 +20,10 @@ public interface JpaCategoryRepository extends Repository<Category, String> {
     Category getReferenceById(String id);
 
     Optional<Category> findById(String id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select category from Category category where category.id = :id")
+    Optional<Category> findByIdForUpdate(@Param("id") String id);
 
     void deleteById(String id);
 
