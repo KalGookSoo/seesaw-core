@@ -15,6 +15,7 @@ import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -153,6 +154,47 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         query.setMaxResults(1);
 
         return query.getResultList().stream().findFirst();
+    }
+
+    @Override
+    public List<Article> searchSiteVisible(String siteId, String keyword, Collection<String> readableCategoryIds, Collection<String> ownCategoryIds, String username, int offset, int limit) {
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<Article> cq = cb.createQuery(Article.class);
+        Root<Article> article = cq.from(Article.class);
+        Predicate visible = siteVisiblePredicate(cb, article, readableCategoryIds, ownCategoryIds, username);
+        if (visible == null) return List.of();
+        cq.where(cb.and(siteSearchPredicate(cb, article, siteId, keyword), visible)).orderBy(cb.desc(article.get("createdDate")));
+        return em.createQuery(cq).setFirstResult(offset).setMaxResults(limit).getResultList();
+    }
+
+    @Override
+    public long countSiteVisible(String siteId, String keyword, Collection<String> readableCategoryIds, Collection<String> ownCategoryIds, String username) {
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<Long> cq = cb.createQuery(Long.class);
+        Root<Article> article = cq.from(Article.class);
+        Predicate visible = siteVisiblePredicate(cb, article, readableCategoryIds, ownCategoryIds, username);
+        if (visible == null) return 0;
+        cq.select(cb.count(article)).where(cb.and(siteSearchPredicate(cb, article, siteId, keyword), visible));
+        return em.createQuery(cq).getSingleResult();
+    }
+
+    private Predicate siteSearchPredicate(CriteriaBuilder cb, Root<Article> article, String siteId, String keyword) {
+        String pattern = "%" + keyword.toLowerCase() + "%";
+        return cb.and(
+                cb.equal(article.get("category").get("site").get("id"), siteId),
+                cb.isTrue(article.get("exposed")),
+                cb.or(cb.like(cb.lower(article.get("title")), pattern), cb.like(cb.lower(article.get("content")), pattern))
+        );
+    }
+
+    /** 읽을 수 있는 카테고리가 하나도 없으면 null을 반환한다. */
+    private Predicate siteVisiblePredicate(CriteriaBuilder cb, Root<Article> article, Collection<String> readableCategoryIds, Collection<String> ownCategoryIds, String username) {
+        List<Predicate> visible = new ArrayList<>();
+        if (!readableCategoryIds.isEmpty()) visible.add(article.get("category").get("id").in(readableCategoryIds));
+        if (!ownCategoryIds.isEmpty() && StringUtils.hasText(username)) {
+            visible.add(cb.and(article.get("category").get("id").in(ownCategoryIds), cb.equal(article.get("createdBy"), username)));
+        }
+        return visible.isEmpty() ? null : cb.or(visible.toArray(new Predicate[0]));
     }
 
     private void validateScope(String categoryId, ArticleReadPolicy.Scope scope, String username) {
