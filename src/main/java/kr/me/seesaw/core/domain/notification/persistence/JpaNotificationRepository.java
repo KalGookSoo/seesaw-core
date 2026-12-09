@@ -46,4 +46,6 @@ public interface JpaNotificationRepository extends Repository<Notification, Stri
             @Param("now") LocalDateTime now
     );
 
+    void deleteAllBySiteId(String siteId);
+
 }

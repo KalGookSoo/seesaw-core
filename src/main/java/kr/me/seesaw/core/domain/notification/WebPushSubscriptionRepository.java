@@ -15,4 +15,6 @@ public interface WebPushSubscriptionRepository {
 
     List<WebPushSubscription> findAllBySiteIdAndUserUsernameAndEnabledTrue(String siteId, String username);
 
+    void deleteAllBySiteId(String siteId);
+
 }

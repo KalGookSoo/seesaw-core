@@ -18,4 +18,6 @@ public interface JpaWebPushSubscriptionRepository extends Repository<WebPushSubs
 
     List<WebPushSubscription> findAllBySiteIdAndUserUsernameAndEnabledTrue(String siteId, String username);
 
+    void deleteAllBySiteId(String siteId);
+
 }

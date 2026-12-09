@@ -8,4 +8,6 @@ public interface NotificationDeliveryRepository {
 
     Optional<NotificationDelivery> findByNotificationIdAndChannel(String notificationId, NotificationChannel channel);
 
+    void deleteAllByNotificationSiteId(String siteId);
+
 }

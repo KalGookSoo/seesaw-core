@@ -29,4 +29,9 @@ public class NotificationSubscriptionRepositoryImpl implements NotificationSubsc
         return jpaNotificationSubscriptionRepository.findAllBySiteIdAndCategoryIdAndEnabledTrue(siteId, categoryId);
     }
 
+    @Override
+    public void deleteAllBySiteId(String siteId) {
+        jpaNotificationSubscriptionRepository.deleteAllBySiteId(siteId);
+    }
+
 }

@@ -12,4 +12,6 @@ public interface JpaNotificationPreferenceRepository extends Repository<Notifica
 
     Optional<NotificationPreference> findBySiteIdAndUserUsernameAndType(String siteId, String username, NotificationType type);
 
+    void deleteAllBySiteId(String siteId);
+
 }

@@ -11,4 +11,6 @@ public interface NotificationSubscriptionRepository {
 
     List<NotificationSubscription> findAllBySiteIdAndCategoryIdAndEnabledTrue(String siteId, String categoryId);
 
+    void deleteAllBySiteId(String siteId);
+
 }

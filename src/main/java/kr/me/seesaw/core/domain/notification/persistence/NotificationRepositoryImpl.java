@@ -42,4 +42,9 @@ public class NotificationRepositoryImpl implements NotificationRepository {
         return jpaNotificationRepository.countUnread(siteId, username, now);
     }
 
+    @Override
+    public void deleteAllBySiteId(String siteId) {
+        jpaNotificationRepository.deleteAllBySiteId(siteId);
+    }
+
 }

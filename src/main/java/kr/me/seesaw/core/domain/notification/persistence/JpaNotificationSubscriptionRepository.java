@@ -14,4 +14,6 @@ public interface JpaNotificationSubscriptionRepository extends Repository<Notifi
 
     List<NotificationSubscription> findAllBySiteIdAndCategoryIdAndEnabledTrue(String siteId, String categoryId);
 
+    void deleteAllBySiteId(String siteId);
+
 }

@@ -24,4 +24,9 @@ public class NotificationDeliveryRepositoryImpl implements NotificationDeliveryR
         return jpaNotificationDeliveryRepository.findByNotificationIdAndChannel(notificationId, channel);
     }
 
+    @Override
+    public void deleteAllByNotificationSiteId(String siteId) {
+        jpaNotificationDeliveryRepository.deleteAllByNotificationSiteId(siteId);
+    }
+
 }

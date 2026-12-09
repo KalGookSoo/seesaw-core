@@ -12,4 +12,6 @@ public interface JpaNotificationDeliveryRepository extends Repository<Notificati
 
     Optional<NotificationDelivery> findByNotificationIdAndChannel(String notificationId, NotificationChannel channel);
 
+    void deleteAllByNotificationSiteId(String siteId);
+
 }

@@ -18,4 +18,6 @@ public interface NotificationRepository {
 
     long countUnread(String siteId, String username, LocalDateTime now);
 
+    void deleteAllBySiteId(String siteId);
+
 }

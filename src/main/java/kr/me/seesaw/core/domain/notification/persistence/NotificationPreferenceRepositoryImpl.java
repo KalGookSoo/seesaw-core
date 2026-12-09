@@ -24,4 +24,9 @@ public class NotificationPreferenceRepositoryImpl implements NotificationPrefere
         return jpaNotificationPreferenceRepository.findBySiteIdAndUserUsernameAndType(siteId, username, type);
     }
 
+    @Override
+    public void deleteAllBySiteId(String siteId) {
+        jpaNotificationPreferenceRepository.deleteAllBySiteId(siteId);
+    }
+
 }

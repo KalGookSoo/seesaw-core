@@ -39,4 +39,9 @@ public class WebPushSubscriptionRepositoryImpl implements WebPushSubscriptionRep
         return jpaWebPushSubscriptionRepository.findAllBySiteIdAndUserUsernameAndEnabledTrue(siteId, username);
     }
 
+    @Override
+    public void deleteAllBySiteId(String siteId) {
+        jpaWebPushSubscriptionRepository.deleteAllBySiteId(siteId);
+    }
+
 }

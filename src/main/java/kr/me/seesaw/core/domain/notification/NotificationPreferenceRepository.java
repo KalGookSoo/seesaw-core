@@ -8,4 +8,6 @@ public interface NotificationPreferenceRepository {
 
     Optional<NotificationPreference> findBySiteIdAndUserUsernameAndType(String siteId, String username, NotificationType type);
 
+    void deleteAllBySiteId(String siteId);
+
 }
