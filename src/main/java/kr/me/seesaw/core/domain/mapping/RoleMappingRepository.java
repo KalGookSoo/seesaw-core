@@ -18,4 +18,6 @@ public interface RoleMappingRepository {
 
     void deleteByUserIdAndSiteId(String userId, String siteId);
 
+    void deleteAllBySiteId(String siteId);
+
 }

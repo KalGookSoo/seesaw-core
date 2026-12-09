@@ -41,4 +41,8 @@ public class RoleMappingRepositoryImpl implements RoleMappingRepository {
         jpaRoleMappingRepository.deleteByUserIdAndSiteId(userId, siteId);
     }
 
+    public void deleteAllBySiteId(String siteId) {
+        jpaRoleMappingRepository.deleteAllBySiteId(siteId);
+    }
+
 }

@@ -24,4 +24,6 @@ public interface JpaRoleMappingRepository extends Repository<RoleMapping, String
 
     void deleteByUserIdAndSiteId(String userId, String siteId);
 
+    void deleteAllBySiteId(String siteId);
+
 }
