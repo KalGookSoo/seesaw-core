@@ -27,6 +27,8 @@ public interface CategoryRepository {
 
     long countSearch(String siteId, String keyword);
 
+    List<Category> findAllByStaticPageId(String staticPageId);
+
     void flush();
 
 }

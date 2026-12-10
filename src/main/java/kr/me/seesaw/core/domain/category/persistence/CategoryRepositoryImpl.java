@@ -63,6 +63,11 @@ public class CategoryRepositoryImpl implements CategoryRepository {
     }
 
     @Override
+    public List<Category> findAllByStaticPageId(String staticPageId) {
+        return jpaCategoryRepository.findAllByStaticPageId(staticPageId);
+    }
+
+    @Override
     public void flush() {
         jpaCategoryRepository.flush();
     }
