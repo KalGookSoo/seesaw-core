@@ -57,15 +57,6 @@ public class ArticleRepositoryImpl implements ArticleRepository {
         return jpaArticleRepository.findAllByCategoryIdAndFixed(categoryId, fixed, sort);
     }
 
-    @Override
-    public List<Article> search(String siteId, String keyword, Pageable pageable) {
-        return jpaArticleRepository.search(siteId, keyword, pageable);
-    }
-
-    @Override
-    public long countSearch(String siteId, String keyword) {
-        return jpaArticleRepository.countSearch(siteId, keyword);
-    }
 
     @Override
     public Article getReferenceById(String id) {

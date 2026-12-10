@@ -26,11 +26,6 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
     private final EntityManager em;
 
     @Override
-    public List<Article> search(int offset, int limit, String sort, String categoryId, String keyField, String keyWord) {
-        return searchInternal(offset, limit, sort, categoryId, keyField, keyWord, null, null);
-    }
-
-    @Override
     public List<Article> searchVisible(int offset, int limit, String sort, String categoryId, String keyField, String keyWord, ArticleReadPolicy.Scope scope, String username) {
         validateScope(categoryId, scope, username);
         return searchInternal(offset, limit, sort, categoryId, keyField, keyWord, scope, username);
@@ -60,11 +55,6 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         query.setMaxResults(limit);
 
         return query.getResultList();
-    }
-
-    @Override
-    public long count(String categoryId, String keyField, String keyWord) {
-        return countInternal(categoryId, keyField, keyWord, null, null);
     }
 
     @Override
@@ -116,11 +106,6 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         }
 
         return predicates;
-    }
-
-    @Override
-    public Optional<Article> findFirstNext(String categoryId, String keyField, String keyWord, LocalDateTime createdDate, String sortOrder) {
-        return findFirstNextInternal(categoryId, keyField, keyWord, createdDate, sortOrder, null, null);
     }
 
     @Override
