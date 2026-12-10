@@ -21,11 +21,6 @@ public class RoleRepositoryImpl implements RoleRepository {
     }
 
     @Override
-    public List<Role> findAll() {
-        return jpaRoleRepository.findAll();
-    }
-
-    @Override
     public List<Role> findAllByIdIn(Collection<String> ids) {
         return jpaRoleRepository.findAllByIdIn(ids);
     }

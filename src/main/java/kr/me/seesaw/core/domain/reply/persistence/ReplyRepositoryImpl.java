@@ -17,11 +17,6 @@ public class ReplyRepositoryImpl implements ReplyRepository {
     private final JpaReplyRepository jpaReplyRepository;
 
     @Override
-    public Page<Reply> findActivity(String username, List<String> categoryIds, Pageable pageable) {
-        return jpaReplyRepository.findActivity(username, categoryIds, pageable);
-    }
-
-    @Override
     public Page<Reply> findVisibleActivity(String username, List<String> readableCategoryIds, List<String> ownCategoryIds, Pageable pageable) {
         return jpaReplyRepository.findVisibleActivity(username, readableCategoryIds, ownCategoryIds, pageable);
     }

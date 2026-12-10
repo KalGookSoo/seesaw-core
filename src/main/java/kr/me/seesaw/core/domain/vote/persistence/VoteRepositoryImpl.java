@@ -17,11 +17,6 @@ public class VoteRepositoryImpl implements VoteRepository {
     private final JpaVoteRepository jpaVoteRepository;
 
     @Override
-    public Page<Vote> findActivity(String username, List<String> categoryIds, Pageable pageable) {
-        return jpaVoteRepository.findActivity(username, categoryIds, pageable);
-    }
-
-    @Override
     public Page<Vote> findVisibleActivity(String username, List<String> readableCategoryIds, List<String> ownCategoryIds, Pageable pageable) {
         return jpaVoteRepository.findVisibleActivity(username, readableCategoryIds, ownCategoryIds, pageable);
     }

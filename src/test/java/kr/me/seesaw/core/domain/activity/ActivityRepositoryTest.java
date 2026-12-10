@@ -42,10 +42,10 @@ class ActivityRepositoryTest {
         em.flush();
         var page = PageRequest.of(0, 10);
         assertThat(articles.findActivity("alice", List.of(category.getId()), page)).extracting(Article::getId).containsExactly(visible.getId());
-        assertThat(replies.findActivity("alice", List.of(category.getId()), page)).extracting(Reply::getId).containsExactly(reply.getId());
-        assertThat(votes.findActivity("alice", List.of(category.getId()), page)).extracting(Vote::getId).containsExactly(liked.getId());
+        assertThat(replies.findVisibleActivity("alice", List.of(category.getId()), List.of(), page)).extracting(Reply::getId).containsExactly(reply.getId());
+        assertThat(votes.findVisibleActivity("alice", List.of(category.getId()), List.of(), page)).extracting(Vote::getId).containsExactly(liked.getId());
         assertThat(articles.findActivity("ali", List.of(category.getId()), page)).isEmpty();
-        assertThat(votes.findActivity("bob", List.of(category.getId()), page)).isEmpty();
+        assertThat(votes.findVisibleActivity("bob", List.of(category.getId()), List.of(), page)).isEmpty();
     }
 
     private Article article(Category category, String author, boolean exposed) {

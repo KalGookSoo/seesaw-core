@@ -8,8 +8,6 @@ public interface RoleRepository {
 
     Role save(Role role);
 
-    List<Role> findAll();
-
     List<Role> findAllByIdIn(Collection<String> ids);
 
     Optional<Role> findByName(String name);

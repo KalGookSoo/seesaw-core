@@ -14,13 +14,6 @@ public interface JpaReplyRepository extends Repository<Reply, String> {
 
     @Query("""
             select r from Reply r
-            where r.createdBy = :username and r.article.category.id in :categoryIds
-              and r.exposed = true and r.article.exposed = true
-            """)
-    Page<Reply> findActivity(@Param("username") String username, @Param("categoryIds") List<String> categoryIds, Pageable pageable);
-
-    @Query("""
-            select r from Reply r
             where r.createdBy = :username and r.exposed = true and r.article.exposed = true
               and (r.article.category.id in :readableCategoryIds
                    or (r.article.category.id in :ownCategoryIds and r.article.createdBy = :username))
