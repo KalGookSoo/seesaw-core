@@ -14,8 +14,7 @@ public enum CategoryType {
     BOARD("게시판"),
     QNA("문의/신청"),
     SCHEDULE("스케줄(캘린더)"),
-    STORE("메뉴/가격"),
-    BUSINESS("매장/영업");
+    STORE("메뉴/가격");
 
     private final String description;
 }
