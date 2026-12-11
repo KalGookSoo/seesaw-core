@@ -50,8 +50,6 @@ public interface JpaCategoryRepository extends Repository<Category, String> {
             """)
     long countSearch(@Param("siteId") String siteId, @Param("keyword") String keyword);
 
-    List<Category> findAllByStaticPageId(String staticPageId);
-
     void flush();
 
 }

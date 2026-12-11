@@ -53,10 +53,6 @@ public class Category extends AbstractHierarchical<Category> {
     @Column(name = "site_id", insertable = false, updatable = false)
     private String siteId;
 
-    @Comment("연결 정적 페이지 식별자(STATIC_CONTENT 카테고리 전용)")
-    @Column(name = "static_page_id", length = 36)
-    private String staticPageId;
-
     @Comment("사이트")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "site_id", referencedColumnName = "id")
