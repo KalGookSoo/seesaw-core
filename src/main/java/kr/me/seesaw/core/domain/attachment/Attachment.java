@@ -43,8 +43,9 @@ public class Attachment extends BaseEntity {
     @Comment("크기")
     private long size;
 
+    /** 저장 경로를 벗어나지 않도록 원본이름의 경로 구분자와 제어 문자를 바꾼다. */
     public String generateName(String originName) {
-        return String.format("%s_%s", UUID.randomUUID(), originName);
+        return String.format("%s_%s", UUID.randomUUID(), String.valueOf(originName).replaceAll("[\\\\/\\p{Cntrl}]", "_"));
     }
 
     public boolean isInlineImage() {
